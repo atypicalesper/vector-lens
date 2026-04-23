@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VectorLens</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Vector database playground</p>
+          <h2>VectorLens</h2>
+        </div>
+        <div class="status">
+          <span id="chunkCount">0 chunks</span>
+          <span id="candidateCount">0 candidates</span>
+          <span id="latency">0 ms</span>
+        </div>
+      </header>
+
+      <section class="workbench">
+        <aside class="panel controls" aria-label="Benchmark controls">
+          <label>
+            Query
+            <textarea id="queryInput" rows="4">How do I evaluate whether my retrieval system is returning useful context?</textarea>
+          </label>
+
+          <label>
+            Embedding model
+            <select id="modelSelect"></select>
+          </label>
+
+          <label>
+            Similarity metric
+            <select id="metricSelect">
+              <option value="cosine">Cosine similarity</option>
+              <option value="dot">Dot product</option>
+              <option value="euclidean">Euclidean distance</option>
+            </select>
+          </label>
+
+          <label>
+            ANN index
+            <select id="annSelect">
+              <option value="exact">Exact scan</option>
+              <option value="hnsw">HNSW graph</option>
+              <option value="ivf">IVF clusters</option>
+            </select>
+          </label>
+
+          <label>
+            Metadata filter
+            <select id="filterSelect">
+              <option value="all">All topics</option>
+              <option value="retrieval">Retrieval</option>
+              <option value="indexing">Indexing</option>
+              <option value="evaluation">Evaluation</option>
+              <option value="operations">Operations</option>
+            </select>
+          </label>
+
+          <label>
+            Hybrid lexical weight <span id="hybridValue">25</span>%
+            <input id="hybridWeight" type="range" min="0" max="80" value="25" step="5">
+          </label>
+
+          <label>
+            Candidate budget <span id="candidateBudgetValue">70</span>%
+            <input id="candidateBudget" type="range" min="20" max="100" value="70" step="5">
+          </label>
+
+          <label>
+            Chunk size <span id="chunkSizeValue">42</span> words
+            <input id="chunkSize" type="range" min="20" max="90" value="42" step="2">
+          </label>
+
+          <label>
+            Overlap <span id="overlapValue">8</span> words
+            <input id="overlap" type="range" min="0" max="30" value="8" step="1">
+          </label>
+
+          <label>
+            Top K
+            <input id="topK" type="number" min="1" max="8" value="4">
+          </label>
+
+          <button id="runButton" type="button">Run Benchmark</button>
+        </aside>
+
+        <section class="results">
+          <div class="metrics">
+            <article>
+              <span>Recall@K</span>
+              <strong id="recallMetric">0.00</strong>
+            </article>
+            <article>
+              <span>MRR</span>
+              <strong id="mrrMetric">0.00</strong>
+            </article>
+            <article>
+              <span>nDCG</span>
+              <strong id="ndcgMetric">0.00</strong>
+            </article>
+            <article>
+              <span>ANN recall</span>
+              <strong id="annRecallMetric">0.00</strong>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="section-title">
+              <h2>Latency vs Recall</h2>
+              <span id="engineHint">exact baseline</span>
+            </div>
+            <div id="tradeoffChart" class="bars"></div>
+          </section>
+
+          <div class="columns">
+            <section class="panel">
+              <div class="section-title">
+                <h2>Retrieved Chunks</h2>
+                <span id="metricHint">ranked by cosine similarity</span>
+              </div>
+              <div id="retrievalList" class="list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <h2>Engine Notes</h2>
+                <span>what changed and why</span>
+              </div>
+              <div id="notes" class="notes"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
